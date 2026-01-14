@@ -1,0 +1,99 @@
+# RAG Tutorial 1 Notes
+
+## 1. What is RAG?
+- **RAG** stands for **Retrieval-Augmented Generation**.
+- It combines:
+  1. **Retrieval** → fetching relevant information from a database or knowledge base.
+  2. **Generation** → using a language model (LLM) to generate answers based on retrieved information.
+- Purpose: Improve the accuracy of answers and reduce hallucinations by LLMs.
+
+---
+
+## 2. How RAG Works
+RAG works in **two main steps**:
+
+1. **Retrieval**
+   - Convert the user query into an **embedding vector**.
+   - Search a **vector database** (FAISS, Pinecone, Elasticsearch, etc.) for **top-k relevant documents**.
+   
+2. **Generation**
+   - Feed the retrieved documents along with the original question to a **Language Model (LLM)**.
+   - The LLM generates an answer **conditioned on the retrieved information**.
+
+---
+
+## 3. Pipeline of RAG
+**Step-by-step flow**:
+
+User Question
+│
+▼
+Embed Question ──> Search Vector Database ──> Retrieve Top-k Documents
+│ │
+└───────────── Combine ────────────────────┘
+│
+▼
+LLM Generates Answer
+│
+▼
+User Answer
+
+yaml
+Copy code
+
+**Explanation:**
+1. User asks a question.
+2. Convert question into a numerical vector (embedding).
+3. Retrieve top-k relevant documents from knowledge base.
+4. Combine documents + question → input to LLM.
+5. LLM generates a grounded, accurate answer.
+
+---
+
+## 4. RAG and LLMs
+- **LLMs alone**:
+  - Can hallucinate (generate incorrect answers).
+  - Knowledge is fixed at training time → may be outdated.
+  
+- **RAG enhances LLMs**:
+  - Provides **up-to-date answers**.
+  - Reduces hallucinations by grounding answers in retrieved documents.
+  - Enables domain-specific knowledge usage.
+
+**Example**:
+> Question: "Who won the Nobel Prize in Physics 2025?"  
+> LLM alone → might guess incorrectly.  
+> RAG → retrieves latest info from database → generates correct answer.
+
+---
+
+## 5. Why RAG is Needed
+- Handles **outdated knowledge** in LLMs.
+- Reduces **hallucinations** by grounding answers in retrieved information.
+- Scalable → can work with **large knowledge bases**.
+- Useful for:
+  - Customer support bots  
+  - Legal or medical assistants  
+  - Domain-specific question answering  
+
+---
+
+## 6. Example Use Case
+**Scenario:** Customer support bot  
+- User: “How do I reset my account password?”  
+- RAG workflow:
+  1. Embed the question.
+  2. Retrieve relevant FAQ/documentation.
+  3. Feed into LLM.
+  4. Generate accurate and up-to-date response.  
+
+---
+
+## 7. Summary
+- **RAG = Retrieval + Generation**  
+- Improves LLM accuracy, reduces errors, enables use of external knowledge.  
+- Essential for applications needing **real-time, accurate, domain-specific information**.
+
+---
+
+**End of Tutorial 1 Notes**
